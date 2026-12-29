@@ -1,0 +1,8 @@
+{
+  "Closing curtains reduces solar gain": "1502 to 450 W",
+  "Adding two occupants raises temperature": "+0.340 \u00b0C",
+  "Switching AC off raises temperature": "+5.39 \u00b0C",
+  "Electricity stays nonnegative at each endpoint": "AC on 0.620 kWh",
+  "Morning beam reaches east before west": "313 vs 0 W/m\u00b2",
+  "Nighttime window flux vanishes": "0 W/m\u00b2"
+}

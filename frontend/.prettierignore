@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+dist
+coverage
+package-lock.json
+next-env.d.ts
+public/models
+public/textures
+public/hdri
+.env*

@@ -1,0 +1,37 @@
+{
+  "ui": {
+    "room": {
+      "length": 4.2,
+      "width": 3.8,
+      "height": 2.8,
+      "occupants": 1
+    },
+    "devices": {
+      "curtainOpenness": 100,
+      "curtainAutoMode": false,
+      "curtainTransmittance": 0.3,
+      "solarIrradiance": 550,
+      "ac": true,
+      "heater": false,
+      "heaterMode": "low",
+      "heaterTarget": 22,
+      "acTemperature": 24,
+      "flapAngle": 30,
+      "autoSwing": true,
+      "fan": true,
+      "fanSpeed": 3,
+      "lights": false,
+      "computer": true,
+      "router": true
+    },
+    "environment": {
+      "indoorTemperature": 26.4,
+      "outdoorTemperature": 32,
+      "humidity": 62,
+      "outdoorHumidity": 74,
+      "power": 1.2,
+      "energy": 2.4
+    },
+    "lab": null
+  }
+}

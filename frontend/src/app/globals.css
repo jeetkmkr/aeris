@@ -1,0 +1,715 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================
+   AERIS — DESIGN SYSTEM
+   ========================================== */
+
+@theme inline {
+  /* Typography */
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+
+  /* Application */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* AERIS Simulation */
+
+  --color-viewport: var(--viewport);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+
+  --color-cooling: var(--cooling);
+  --color-heating: var(--heating);
+  --color-energy: var(--energy);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+
+  /* Border radius */
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 22px;
+  --radius-4xl: 28px;
+}
+
+/* ==========================================
+   AERIS — DARK THEME
+   ========================================== */
+
+:root,
+.dark {
+  color-scheme: dark;
+
+  --radius: 0.625rem;
+
+  /* Background */
+
+  --background: #090b0e;
+  --foreground: #f5f7fa;
+
+  --viewport: #101318;
+  --panel: #111419;
+  --surface: #21252d;
+
+  /* Cards */
+
+  --card: #171a20;
+  --card-foreground: #f5f7fa;
+
+  --popover: #171a20;
+  --popover-foreground: #f5f7fa;
+
+  /* Primary */
+
+  --primary: #0864e8;
+  --primary-foreground: #ffffff;
+
+  /* Secondary */
+
+  --secondary: #21252d;
+  --secondary-foreground: #f5f7fa;
+
+  /* Muted */
+
+  --muted: #1a1e25;
+  --muted-foreground: #9ca6b5;
+
+  /* Accent */
+
+  --accent: #252b35;
+  --accent-foreground: #ffffff;
+
+  /* Controls */
+
+  --destructive: #f87171;
+  --border: #292e36;
+  --input: #414854;
+  --ring: #609bff;
+
+  /* Simulation colours */
+
+  --cooling: #38d9ff;
+  --heating: #ff914d;
+  --energy: #34d399;
+  --warning: #fbbf24;
+  --critical: #f87171;
+
+  /* Charts */
+
+  --chart-1: #38d9ff;
+  --chart-2: #34d399;
+  --chart-3: #ff914d;
+  --chart-4: #609bff;
+  --chart-5: #a78bfa;
+
+  /* Sidebar */
+
+  --sidebar: #111419;
+  --sidebar-foreground: #f5f7fa;
+
+  --sidebar-primary: #0864e8;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #21252d;
+  --sidebar-accent-foreground: #ffffff;
+
+  --sidebar-border: #292e36;
+  --sidebar-ring: #609bff;
+}
+
+/* ==========================================
+   GLOBAL BASE STYLES
+   ========================================== */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+
+    min-height: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+
+    min-height: 100dvh;
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.5;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: rgb(59 130 246 / 30%);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================
+   CUSTOM SCROLLBAR
+   ========================================== */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #39414d transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #39414d;
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #596475;
+}
+
+/* ==========================================
+   AERIS DASHBOARD COMPONENTS
+   ========================================== */
+
+@layer components {
+  .aeris-panel {
+    @apply border-border bg-panel;
+
+    border-width: 1px;
+    border-radius: 16px;
+  }
+
+  .aeris-card {
+    @apply border-border bg-card;
+
+    border-width: 1px;
+    border-radius: 14px;
+    padding: 16px;
+  }
+
+  .aeris-glass {
+    background: rgb(17 20 25 / 82%);
+    border: 1px solid rgb(255 255 255 / 8%);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 14px;
+  }
+
+  .aeris-section-title {
+    @apply font-semibold text-foreground;
+
+    font-size: 18px;
+    letter-spacing: -0.025em;
+  }
+
+  .aeris-label {
+    @apply text-muted-foreground;
+
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .aeris-value {
+    @apply font-mono text-foreground;
+
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+
+  .aeris-stat {
+    @apply font-mono text-foreground;
+
+    font-size: clamp(32px, 3vw, 52px);
+    font-weight: 600;
+    line-height: 1.1;
+
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .aeris-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--border);
+  }
+}
+
+/* ==========================================
+   3D SIMULATION VIEWPORT
+   ========================================== */
+
+@layer components {
+  .aeris-viewport {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background: #030304;
+  }
+
+  .aeris-viewport canvas {
+    display: block;
+    outline: none;
+  }
+
+  .aeris-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+    background: radial-gradient(ellipse at center, #101014, transparent 69%);
+  }
+
+  .aeris-aura::before,
+  .aeris-aura::after {
+    content: "";
+    position: absolute;
+    width: 81%;
+    height: 54%;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+  }
+
+  .aeris-aura::before {
+    top: -12%;
+    left: -22%;
+    background-image: url("/images/aura-mist.webp");
+    opacity: 0.76;
+  }
+
+  .aeris-aura::after {
+    right: -19%;
+    bottom: -4%;
+    background-image: url("/images/aura-arc.webp");
+    opacity: 0.86;
+  }
+
+  .aeris-stage::before,
+  .aeris-viewport.fixed::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        circle at 16% 28%,
+        #f6fbffde 0.85px,
+        #deefff55 1.5px,
+        #bedbff1c 3px,
+        transparent 7px
+      ),
+      radial-gradient(
+        circle at 82% 67%,
+        #edf6ffb8 0.7px,
+        #d9edff40 1.4px,
+        #bddaff14 2.8px,
+        transparent 5.5px
+      ),
+      radial-gradient(
+        circle at 48% 94%,
+        #ffffff93 0.65px,
+        #edefff30 1.3px,
+        transparent 4.5px
+      );
+    background-size:
+      337px 283px,
+      277px 239px,
+      391px 347px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .aeris-aura::before {
+      animation: aeris-mist 18s ease-in-out infinite alternate;
+    }
+    .aeris-aura::after {
+      animation: aeris-arc 23s ease-in-out infinite alternate;
+    }
+    .aeris-stage::before,
+    .aeris-viewport.fixed::before {
+      animation: aeris-dust 28s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes aeris-mist {
+    to {
+      transform: translate(5%, -4%) rotate(-5deg) scaleY(1.12);
+      opacity: 0.52;
+    }
+  }
+  @keyframes aeris-arc {
+    to {
+      transform: translate(-6%, 2%) rotate(4deg) scaleX(1.08);
+      opacity: 0.63;
+    }
+  }
+  @keyframes aeris-dust {
+    to {
+      transform: translate(1.5%, -4%);
+      opacity: 0.76;
+    }
+  }
+
+  .aeris-overlay {
+    @apply font-mono;
+
+    background: rgb(9 11 14 / 88%);
+    border: 1px solid rgb(255 255 255 / 12%);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================
+   INTERACTIONS
+   ========================================== */
+
+@layer components {
+  .aeris-interactive {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  .aeris-interactive:hover {
+    background-color: var(--surface);
+  }
+
+  .aeris-interactive:active {
+    transform: scale(0.98);
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.aeris-shell {
+  --primary: #66f3bf;
+  --ring: #66f3bf;
+  --muted: #2b2c2f;
+  --color-blue-100: #d7fff2;
+  --color-blue-300: #9effdc;
+  --color-blue-400: var(--primary);
+  --color-blue-500: var(--primary);
+  --color-blue-600: var(--primary);
+  --color-cyan-200: #b0ffe5;
+  --color-cyan-300: #85f6cf;
+  --color-cyan-400: var(--primary);
+  --color-cyan-500: #37dca8;
+  background: #030304;
+  color: #fafafa;
+  color-scheme: dark;
+}
+.aeris-shell :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.aeris-shell button:enabled,
+.aeris-shell summary {
+  cursor: pointer;
+}
+.aeris-shell header {
+  background: #030304;
+  padding-inline: clamp(16px, 2vw, 42px);
+}
+.aeris-shell header nav button {
+  font-size: 15px;
+}
+.aeris-shell header nav button span {
+  bottom: 6px;
+  border-radius: 6px;
+}
+.aeris-stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px;
+  gap: 12px;
+  overflow: clip;
+}
+.aeris-stage .aeris-viewport:not(.fixed) {
+  background: transparent;
+}
+.aeris-panel {
+  min-width: 0;
+  padding: clamp(15px, 1.25vw, 26px);
+  border: 1px solid #ffffff2b;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #19191ad9, #09090bf2 44%, #101011e8);
+  box-shadow:
+    inset 0 1px 1px #ffffff0e,
+    0 12px 36px #0004;
+  scrollbar-color: #ffffff30 transparent;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+}
+.aeris-panel h2 {
+  letter-spacing: -0.035em;
+}
+.aeris-panel select {
+  background: #171719;
+}
+.aeris-panel summary {
+  font-weight: 550;
+  font-size: 14px;
+}
+.aeris-panel summary::marker {
+  color: var(--primary);
+}
+.aeris-panel summary span {
+  float: right;
+  color: var(--primary);
+  font-weight: 450;
+  font-size: 12px;
+}
+.aeris-panel details[open] > summary {
+  margin-bottom: 10px;
+}
+.aeris-panel [role="switch"][aria-checked="true"] {
+  background: var(--primary);
+}
+.aeris-panel [role="switch"] > span {
+  background: white;
+}
+.aeris-panel [data-slot="slider-range"] {
+  background: var(--primary);
+}
+.aeris-panel [data-slot="slider-thumb"] {
+  border-color: #bdffea;
+}
+.aeris-shell .aeris-selected {
+  background: var(--primary);
+  color: #041912;
+  font-weight: 650;
+}
+@media (min-width: 1024px) {
+  .aeris-stage {
+    height: calc(100dvh - 64px);
+    min-height: 480px;
+    padding: 12px clamp(12px, 1.45vw, 30px) 20px;
+    gap: 0;
+    grid-template-columns: clamp(268px, 21vw, 364px) minmax(0, 1fr) clamp(
+        290px,
+        22vw,
+        380px
+      );
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .aeris-panel {
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .aeris-stage .aeris-viewport:not(.fixed) {
+    height: 100%;
+    min-height: 0;
+  }
+}
+@media (min-width: 1200px) {
+  .aeris-shell header nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 36px;
+  }
+}
+@media (max-width: 1023px) {
+  .aeris-stage .aeris-viewport:not(.fixed) {
+    grid-row: 1;
+  }
+  .aeris-shell header {
+    padding-block: 8px;
+    gap: 4px;
+  }
+  .aeris-shell header > div {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .aeris-shell header nav button {
+    height: 44px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 540px) {
+  .aeris-shell header nav {
+    gap: 14px;
+  }
+  .aeris-shell header nav button {
+    font-size: 12px;
+  }
+  .aeris-shell header > div:first-child {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .aeris-shell header > div:last-of-type {
+    gap: 10px;
+  }
+  .aeris-shell header > div:first-child > div:first-child {
+    gap: 4px;
+  }
+  .aeris-shell header > div:first-child > div:first-child > span {
+    font-size: 14px;
+  }
+}
+.aeris-stage:has(.aeris-viewport.fixed) {
+  z-index: 50;
+  overflow: visible;
+}
+.aeris-stage:has(.aeris-viewport.fixed) > .aeris-aura {
+  display: none;
+}
+
+/* The canvas covers the stage. Panels and camera tools sit above it. */
+.aeris-shell header {
+  background: linear-gradient(120deg,#11171bc9,#0b0e13a8);
+  border-bottom:1px solid #ffffff1a;
+  backdrop-filter: blur(22px) saturate(135%);
+}
+.aeris-stage > .aeris-panel {
+  z-index: 3;
+  background:linear-gradient(145deg,#191e22d9,#0c0e13dc);
+  backdrop-filter:blur(20px) saturate(125%);
+  box-shadow:0 16px 48px #0005,inset 0 1px #ffffff10;
+}
+.aeris-stage .view-tools,.aeris-stage .camera-tools {z-index:5}
+@media(min-width:1024px){
+  .aeris-shell:has(.aeris-stage) header {position:absolute;inset:0 0 auto}
+  .aeris-stage {
+    height:100dvh;
+    padding-top:80px;
+    --side:clamp(280px,22vw,375px);
+    grid-template-columns:var(--side) minmax(0,1fr) var(--side);
+  }
+  .aeris-stage > .aeris-panel:first-of-type {grid-column:1;grid-row:1}
+  .aeris-stage > .aeris-panel:last-of-type {grid-column:3;grid-row:1}
+  .aeris-stage .aeris-viewport:not(.fixed) {position:absolute;inset:0;width:100%;height:100%;z-index:1}
+  .aeris-viewport:not(.fixed) .view-tools {top:80px}
+  .aeris-viewport:not(.fixed) .view-legend {top:138px}
+  .aeris-viewport:not(.fixed) .camera-tools {top:auto;bottom:22px;right:calc(var(--side) + 3vw)}
+  .aeris-viewport:not(.fixed) .view-info {left:calc(var(--side) + 3vw);right:calc(var(--side) + 3vw + 108px)}
+  .aeris-viewport:not(.fixed) .view-info > div:last-child {display:none}
+  .aeris-stage:has(.aeris-viewport.fixed) > .aeris-panel {visibility:hidden}
+}
+@media(max-width:1023px){
+  .aeris-stage #run-panel{grid-row:2}
+  .aeris-stage .camera-tools{top:auto;bottom:14px;right:14px}
+  .aeris-stage .view-info{display:none}
+  .aeris-shell header {padding-inline:12px}
+  .aeris-shell header nav{flex-wrap:wrap}
+}
+
+
+.tour-box {
+ position:fixed; bottom:20px;left:50%;transform:translateX(-50%);
+ width:min(440px,calc(100vw - 32px));z-index:45;
+ padding:15px 18px;border-radius:18px;background:#081718ed;
+ border:1px solid #92fce052;box-shadow:0 10px 50px #0008;backdrop-filter:blur(20px)
+}
+.aeris-shell:has(.tour-box) main:not(.aeris-stage){padding-bottom:200px}
+@media(max-width:1023px){.aeris-shell:has(.tour-box){padding-bottom:200px}}
+@media(min-width:1024px) and (max-width:1199px){.aeris-shell header>div:first-child {gap:22px}}

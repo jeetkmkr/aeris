@@ -1,0 +1,10 @@
+-r service/requirements.txt
+jupyterlab
+pyarrow
+matplotlib
+seaborn
+scikit-learn
+joblib
+threadpoolctl
+tqdm
+psutil

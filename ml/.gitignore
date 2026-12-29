@@ -1,0 +1,11 @@
+/data/
+/reports/
+/models/
+/service/engine/*.txt
+/service/engine/*.json
+/service/replay.csv
+*.zip
+*.log
+.virtual_documents/
+anaconda_projects/
+/service/N21_http.csv
