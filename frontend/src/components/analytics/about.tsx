@@ -73,7 +73,7 @@ export default function About() {
       </p>
       <a
         className="text-emerald-300 underline"
-        href="https://github.com/jeetkmkr/aeris_core"
+        href="https://github.com/jeetkmkr/aeris"
         target="_blank"
         rel="noreferrer"
       >

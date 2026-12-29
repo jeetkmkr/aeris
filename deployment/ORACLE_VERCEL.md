@@ -80,7 +80,7 @@ Confirm the 120 GB volume is mounted before uploading. Keep the original PC copy
 
 ```bash
 sudo chown ubuntu:ubuntu /srv/aeris-data
-mkdir -p /srv/aeris-data/weather_v1 `/release1
+mkdir -p /srv/aeris-data/weather_v1 /home/ubuntu/release1
 sudo apt update
 sudo apt install -y libgomp1 curl caddy
 ```
@@ -92,7 +92,7 @@ Open [WinSCP](https://winscp.net/eng/docs/resume) on Windows. Connect via SFTP t
 On Ubuntu install [uv](https://docs.astral.sh/uv/getting-started/installation/) as ubuntu following its official instructions. Open a fresh SSH session, then run the following.
 
 ```bash
-cd `/release1
+cd /home/ubuntu/release1
 tar -xf service.tar
 cd ml/service
 uv python install 3.13
@@ -195,7 +195,7 @@ curl -f https://your-aeris-api.duckdns.org/health
 
 ## 9. Deploy the Next.js dashboard on Vercel
 
-1. Use [Hobby](https://vercel.com/docs/plans/hobby) for eligible personal use. Check [private repository and author restrictions](https://vercel.com/docs/git). Keep the team repository private. If ineligible, resolve ownership before connecting it.
+1. Use [Hobby](https://vercel.com/docs/plans/hobby) for eligible personal use. Check [private repository and author restrictions](https://vercel.com/docs/git). Use the clean public repository jeetkmkr/aeris. Keep the original team repository private. If ineligible, resolve ownership before connecting it.
 2. Select **Add New → Project**, import the reviewed repository, choose Next.js and set Root Directory to `frontend`. Use the reviewed production branch and matching Node major. Keep the framework build defaults.
 3. Under [Environment Variables](https://vercel.com/docs/environment-variables/managing-environment-variables), set the following production values before deploying. Substitute your API hostname. No trailing slash or `/api` prefix.
 
